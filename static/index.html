@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Wall Finishing Robot</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', 'Roboto', Arial, sans-serif;
+      background: #181c24;
+      color: #e6e6e6;
+      padding: 0;
+      margin: 0;
+      min-height: 100vh;
+    }
+    .lux-container {
+      max-width: 600px;
+      margin: 40px auto 0 auto;
+      background: #23283a;
+      border-radius: 18px;
+      box-shadow: 0 6px 32px #000a, 0 1.5px 6px #0004;
+      padding: 32px 32px 24px 32px;
+    }
+    h2 {
+      font-size: 2.1em;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 18px;
+      color: #ffd700;
+      text-shadow: 0 2px 12px #0008;
+    }
+    label {
+      font-size: 1.08em;
+      margin-top: 8px;
+      color: #b0b8d0;
+      display: inline-block;
+      min-width: 120px;
+    }
+    input[type="number"], input[type="text"] {
+      background: #23283a;
+      color: #ffd700;
+      border: 1.5px solid #444;
+      border-radius: 7px;
+      padding: 4px 10px;
+      font-size: 1em;
+      margin-bottom: 7px;
+      margin-right: 8px;
+      outline: none;
+      transition: border 0.2s;
+    }
+    input[type="number"]:focus, input[type="text"]:focus {
+      border: 1.5px solid #ffd700;
+    }
+    button {
+      background: linear-gradient(90deg, #ffd700 60%, #ffb300 100%);
+      color: #23283a;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      padding: 7px 18px;
+      font-size: 1.08em;
+      margin: 7px 7px 7px 0;
+      box-shadow: 0 2px 8px #0003;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+    button:hover {
+      background: linear-gradient(90deg, #ffe066 60%, #ffd700 100%);
+      color: #181c24;
+    }
+    #explain {
+      margin-top: 12px;
+      color: #b0b8d0;
+      max-width: 600px;
+      font-size: 1.08em;
+      background: #23283a;
+      border-radius: 8px;
+      padding: 10px 14px;
+      box-shadow: 0 1px 4px #0002;
+    }
+    #addObsHint {
+      color: #00bfff;
+      font-weight: 500;
+    }
+    canvas {
+      border: 2.5px solid #ffd700;
+      border-radius: 12px;
+      display: block;
+      margin: 18px auto 0 auto;
+      background: #181c24;
+      box-shadow: 0 2px 12px #0006;
+      transition: border 0.2s;
+    }
+    input[type="range"] {
+      accent-color: #ffd700;
+      width: 120px;
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+    @media (max-width: 700px) {
+      .lux-container { max-width: 98vw; padding: 10px; }
+      canvas { width: 98vw !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="lux-container">
+    <h2>Wall Finishing Robot <span style="color:#ffd700;"> Coverage Planner</h2>
+    <label>Wall Width: </label>
+    <input id="width" type="number" value="200"><br>
+    <label>Wall Height: </label>
+    <input id="height" type="number" value="100"><br>
+    <label>Obstacles (JSON x,y,w,h): </label>
+    <input id="obstacles" value="[[50,20,30,30]]"><br>
+    <label>Step (px): </label>
+    <input id="step" type="number" value="10"><br>
+    <label>Inflation (px): </label>
+    <input id="inflation" type="number" value="0"><br><br>
+    <button onclick="generate()">Generate Path</button>
+    <button id="playBtn" onclick="togglePlay()">Play</button>
+    <button id="addObsBtn" onclick="toggleAddObstacle()">Add Obstacle</button>
+    <label>Speed: <input id="speed" type="range" min="1" max="100" value="8"></label>
+    <div id="explain">
+      Explanation: The planner generates a zig-zag coverage with obstacle inflation to avoid collisions. Press Play to animate.<br>
+      <span id="addObsHint" style="display:none;">Click and drag on the canvas to add an obstacle.</span>
+    </div>
+  <canvas id="canvas" width="400" height="200" tabindex="0" aria-label="Coverage Path Canvas"></canvas>
+  <div id="ui-feedback" style="color:#ff6666; font-weight:600; margin-top:10px; display:none;"></div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
